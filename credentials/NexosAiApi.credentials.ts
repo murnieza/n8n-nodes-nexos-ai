@@ -13,7 +13,7 @@ export class NexosAiApi implements ICredentialType {
 
 	icon: Icon = { light: 'file:../icons/nexos.svg', dark: 'file:../icons/nexos.dark.svg' };
 
-	documentationUrl = 'https://docs.nexos.ai';
+	documentationUrl = 'https://docs.nexos.ai/gateway-api/api-keys';
 
 	properties: INodeProperties[] = [
 		{

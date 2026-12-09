@@ -18,7 +18,7 @@ describe('LmChatNexosAi description', () => {
 		expect(description.outputNames).toEqual(['Model']);
 	});
 
-	it('is listed under AI > Language Models > Chat Models like the OpenRouter node', () => {
+	it('is listed under AI > Language Models > Chat Models', () => {
 		expect(description.codex).toMatchObject({
 			categories: ['AI'],
 			subcategories: {
@@ -54,7 +54,7 @@ describe('LmChatNexosAi description', () => {
 		]);
 	});
 
-	it('offers the same options as the OpenRouter node (minus provider routing) plus nexos-native ones', () => {
+	it('offers the sampling options plus the nexos-native ones', () => {
 		const names = (prop('options').options as INodeProperties[]).map((o) => o.name);
 		expect(names.sort()).toEqual(
 			[
@@ -72,7 +72,7 @@ describe('LmChatNexosAi description', () => {
 		);
 	});
 
-	it('mirrors OpenRouter defaults and limits', () => {
+	it('exposes the documented defaults and limits', () => {
 		expect(option('temperature')).toMatchObject({
 			default: 0.7,
 			typeOptions: { minValue: 0, maxValue: 2 },

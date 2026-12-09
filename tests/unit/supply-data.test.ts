@@ -19,7 +19,7 @@ function makeCtx(params: Record<string, unknown>, credentials: Record<string, un
 describe('LmChatNexosAi.supplyData', () => {
 	beforeEach(() => supplyModel.mockClear());
 
-	it('reads the nexosAiApi credential and hands an OpenAI-compatible config to the SDK', async () => {
+	it('reads the nexosAiApi credential and hands a Gateway config to the SDK', async () => {
 		const ctx = makeCtx(
 			{ model: 'Claude Sonnet', options: { temperature: 0.2, reasoningEffort: 'high' } },
 			{ apiKey: 'sk-abc', url: 'https://api.nexos.ai/v1' },

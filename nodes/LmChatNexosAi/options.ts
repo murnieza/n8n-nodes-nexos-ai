@@ -26,14 +26,17 @@ export interface NexosChatModelOptions {
 }
 
 /**
- * Translates node parameters into the SDK's OpenAI-compatible model config.
+ * Translates node parameters into the SDK's model config for the nexos.ai Gateway.
  *
- * Sampling parameters are forwarded only when the user explicitly added them: nexos rejects
+ * The Gateway speaks the OpenAI chat-completions protocol, which is what the SDK's `openai` config
+ * targets, so the request body is built in that protocol's field names.
+ *
+ * Sampling parameters are forwarded only when the user explicitly added them: the Gateway rejects
  * parameters a model does not support (e.g. `temperature` on reasoning models) with a 400.
- * nexos-native fields the SDK has no suitable typed slot for go through `additionalParams`, which is
- * merged verbatim into the request body: `reasoning_effort` (the typed slot lacks `xhigh`/`max`),
- * `response_format`, and `max_completion_tokens` (the typed `maxCompletionTokens` is sent by LangChain as
- * the deprecated `max_tokens` unless the model name looks like an OpenAI o-series model).
+ *
+ * Fields the SDK has no suitable typed slot for go through `additionalParams`, which is merged verbatim
+ * into the request body: `reasoning_effort` (the typed slot lacks `xhigh`/`max`), `response_format`, and
+ * `max_completion_tokens` (the Gateway deprecates `max_tokens` in favour of `max_completion_tokens`).
  */
 export function buildModelConfig(
 	credentials: NexosCredentials,

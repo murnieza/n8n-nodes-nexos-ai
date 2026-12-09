@@ -10,7 +10,7 @@ import {
 const creds = { apiKey: 'sk-test', url: 'https://api.nexos.ai/v1' };
 
 describe('buildModelConfig', () => {
-	it('builds an OpenAI-compatible config with only the required fields by default', () => {
+	it('builds a Gateway config with only the required fields by default', () => {
 		const config = buildModelConfig(creds, 'GPT 5.6 Sol');
 		expect(config).toEqual({
 			type: 'openai',

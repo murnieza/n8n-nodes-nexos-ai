@@ -19,10 +19,10 @@ interface ChatModel {
 }
 
 /**
- * Drives the real node through the real @n8n/ai-node-sdk `supplyModel` -> LangChain ChatOpenAI -> HTTP
- * path against an in-process mock of the nexos.ai API (global fetch is stubbed), and asserts on the requests it receives.
+ * Drives the real node through the real @n8n/ai-node-sdk `supplyModel` -> HTTP path against an in-process
+ * mock of the nexos.ai Gateway API (global fetch is stubbed), and asserts on the requests it receives.
  */
-describe('LmChatNexosAi against a mock nexos.ai API', () => {
+describe('LmChatNexosAi against a mock nexos.ai Gateway', () => {
 	let nexos: MockNexos;
 
 	beforeAll(() => {
@@ -166,10 +166,10 @@ describe('LmChatNexosAi against a mock nexos.ai API', () => {
 		]);
 	});
 
-	// KNOWN LIMITATION: the OpenRouter node wraps fetch to turn `arguments: ""` into `"{}"` for no-arg
-	// tools. @n8n/ai-node-sdk's `supplyModel` has no fetch hook, and LangChain rebuilds the model on
-	// bindTools(), so patching the instance does not survive. `it.fails` documents this: when it starts
-	// failing (SDK/LangChain now handle it), delete the marker and keep the assertion.
+	// KNOWN LIMITATION: a tool that takes no parameters can come back with `arguments: ""` instead of
+	// `"{}"`. @n8n/ai-node-sdk's `supplyModel` has no fetch hook, and the model is rebuilt on bindTools(),
+	// so patching the instance does not survive. `it.fails` documents this: when it starts failing
+	// (the SDK now handles it), delete the marker and keep the assertion.
 	it.fails('non-streaming: a tool call with empty-string arguments is NOT normalised (SDK limitation)', async () => {
 		nexos.setScenario('tool-call-empty-args');
 		const { model } = await supply({ model: 'GPT 5.6 Sol' });

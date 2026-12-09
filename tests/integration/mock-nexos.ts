@@ -32,7 +32,7 @@ export interface MockNexos {
 }
 
 /**
- * In-process imitation of the nexos.ai public API (/v1/models and /v1/chat/completions, JSON + SSE).
+ * In-process imitation of the nexos.ai Gateway API (/v1/models and /v1/chat/completions, JSON + SSE).
  * It replaces globalThis.fetch, which is what @n8n/ai-node-sdk's `aiClientFetch` ultimately calls, so
  * the real node -> supplyModel -> LangChain -> OpenAI client code path runs unchanged.
  */

@@ -10,12 +10,12 @@
 	"resources": {
 		"credentialDocumentation": [
 			{
-				"url": "https://docs.nexos.ai"
+				"url": "https://docs.nexos.ai/gateway-api/integrations/n8n"
 			}
 		],
 		"primaryDocumentation": [
 			{
-				"url": "https://docs.nexos.ai"
+				"url": "https://docs.nexos.ai/gateway-api/integrations/n8n"
 			}
 		]
 	}

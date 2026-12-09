@@ -29,7 +29,7 @@ export class LmChatNexosAi implements INodeType {
 				'Language Models': ['Chat Models (Recommended)'],
 			},
 			resources: {
-				primaryDocumentation: [{ url: 'https://docs.nexos.ai' }],
+				primaryDocumentation: [{ url: 'https://docs.nexos.ai/gateway-api/integrations/n8n' }],
 			},
 		},
 
@@ -73,7 +73,7 @@ export class LmChatNexosAi implements INodeType {
 				name: 'model',
 				type: 'options',
 				description:
-					'The model which will generate the completion. Choose from the list, or specify an ID using an <a href="https://docs.n8n.io/code/expressions/">expression</a>. <a href="https://docs.nexos.ai">Learn more</a>.',
+					'The model which will generate the completion. Choose from the list, or specify an ID using an <a href="https://docs.n8n.io/code/expressions/">expression</a>. <a href="https://docs.nexos.ai/gateway-api/models-list">Learn more</a>.',
 				typeOptions: {
 					loadOptions: {
 						routing: {
